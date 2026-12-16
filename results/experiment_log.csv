@@ -1,0 +1,1 @@
+run_id,date,setup,model,quant,lora_r,lora_alpha,seed,fewshot_draw,lr,epochs,steps,train_examples,train_time_s,peak_mem_gb,val_mean_em,val_valid_json,status,command,commit,notes
