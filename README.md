@@ -27,14 +27,14 @@ The JSON comes first, so it is complete even if the reply is cut off.
 
 | Field | Allowed values |
 |---|---|
-| language | kk, ru, mixed |
+| language | kz, ru, mixed |
 | problem_type | damaged, wrong_item, late |
 | product | food_grocery, clothing_shoes, kids_toys, electronics, beauty_health, home_kitchen, books_stationery, other, unknown |
 | customer_request | refund, replacement, delivery, compensation, cancel, apology_explanation, unspecified |
 
 What the values mean:
 
-- **language:** kk = Kazakh grammar (single Russian words, missing Kazakh letters or Latin letters are still kk); ru = Russian grammar (single Kazakh words are still ru); mixed = at least one full clause in each language.
+- **language:** kz = Kazakh grammar (single Russian words, missing Kazakh letters or Latin letters are still kz); ru = Russian grammar (single Kazakh words are still ru); mixed = at least one full clause in each language.
 - **problem_type:** damaged = broken, torn, wet, spoiled, expired or not working; wrong_item = a different product, size, colour, model or quantity, or missing items; late = came late, did not come, or was lost.
 - **product:** I check the categories in the order above and take the first one that fits. electronics = anything with a plug or battery; other = a product is named but fits no category; unknown = no product is named.
 - **customer_request:** refund = all money back; replacement = exchange, resend or repair; delivery = "where is my order?"; compensation = partial refund, discount or bonus; apology_explanation = an explanation, an apology or "sort it out"; unspecified = no request.
@@ -42,7 +42,7 @@ What the values mean:
 ## 5. Scoring rules
 
 - **Valid JSON:** the output starts with a JSON object with exactly these four keys (a code fence at the start is removed first). Invalid JSON gets 0 on all four fields.
-- **Normalization** (the same for every setup and for my labels): lowercase, trim spaces, spaces and hyphens become "_", synonyms become codes with one fixed table (for example kazakh → kk, broken → damaged). A value still not in the list is wrong.
+- **Normalization** (the same for every setup and for my labels): lowercase, trim spaces, spaces and hyphens become "_", synonyms become codes with one fixed table (for example kazakh → kz, broken → damaged). A value still not in the list is wrong.
 - **Main metric:** the mean of the four field exact matches for each complaint, averaged over the test set.
 
 ## 6. Rules for unclear cases
