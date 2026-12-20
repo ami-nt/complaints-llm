@@ -1,6 +1,6 @@
 # DSSC5113 Final Project (Option C): small LLM for Kazakh and Russian complaints
 
-I wrote sections 1-9 on 16 Dec 2026, before collecting data or training. Later I only fill in the TODO parts.
+I wrote sections 1-9 on 16 Dec 2026, before collecting data or training and on 20 Dec I added rules 7–13 while labeling. Later I only fill in the TODO parts.
 
 ## 1. Research question
 
@@ -35,7 +35,7 @@ The JSON comes first, so it is complete even if the reply is cut off.
 What the values mean:
 
 - **language:** kz = Kazakh grammar (single Russian words, missing Kazakh letters or Latin letters are still kz); ru = Russian grammar (single Kazakh words are still ru); mixed = at least one full clause in each language.
-- **problem_type:** damaged = broken, torn, wet, spoiled, expired or not working; wrong_item = a different product, size, colour, model or quantity, or missing items; late = came late, did not come, or was lost.
+- **problem_type:** damaged = broken, torn, wet, dirty or stained, spoiled, expired, not working, or working incorrectly (freezes, lags, a function or sensor gives wrong results); wrong_item = a different product, size, colour, model or quantity, missing items, a fake, or an objective difference from the listing (its photo, video or a stated feature); late = came late, did not come, or was lost.
 - **product:** I check the categories in the order above and take the first one that fits. electronics = anything with a plug or battery; other = a product is named but fits no category; unknown = no product is named.
 - **customer_request:** refund = all money back; replacement = exchange, resend or repair; delivery = "where is my order?"; compensation = partial refund, discount or bonus; apology_explanation = an explanation, an apology or "sort it out"; unspecified = no request.
 
@@ -53,7 +53,17 @@ What the values mean:
 4. A part names the category ("экран" → electronics). A size, colour or brand alone → unknown.
 5. Language is decided by grammar, not by the alphabet or single borrowed words.
 6. Reply language for mixed complaints: the language with more words.
+   
+Rules 7-13 were added on 20 Dec 2026 while labeling, before the test set was frozen.
 
+8. Quality alone is not a problem. I do not keep a complaint that only says the item is small, thin, cheap, weak, not worth the price or "not what I expected", or that only describes a personal effect (skin, smell, taste). "Works but weakly" (battery drains fast, charges slowly, quiet sound) is quality; "does not work at all" or "works incorrectly" is damaged. With rule 1, I skip the quality parts.
+9. "Not as described" counts only when the customer compares the item with the listing (photo, video, description or a stated feature, e.g. "battery for 3 days"). A comparison with their own expectations or with another product they had does not count.
+10. Electronics are damaged only if they never worked or failed within 7 days. A later failure is durability, and I do not keep it. If no time is given, I treat it as a defect from the start.
+11. I label what the customer complains about, not whether the complaint is fair ("stopped working after I washed my hands" → damaged).
+12. A packaging complaint where nothing was damaged ("packed badly, what if it broke?") is not kept.
+13. A request the customer says they already made ("I asked for a refund") counts as their request. The shop cancelling an order is not the customer's cancel.
+14. A normal watch is clothing_shoes (an accessory); a smartwatch is electronics.
+    
 Examples (written by me, not from the test set):
 
 | Complaint | product | problem_type | customer_request | language |
@@ -66,6 +76,7 @@ Examples (written by me, not from the test set):
 | Нан мен сүт әкелді, сүттің мерзімі өтіп кеткен. Енді осы дүкеннен алмаймын. | food_grocery | damaged | unspecified | kk |
 | Тапсырыс келмеди, кашан жеткизесиздер? | unknown | late | delivery | kk |
 | Размер не тот, и ещё на неделю опоздали. Хочу вернуть деньги. | unknown | wrong_item | refund | ru |
+
 
 ## 7. Hallucination rubric
 
@@ -81,7 +92,7 @@ Hallucination rate = the share of test complaints with H1 or H2. H3 is reported 
 
 ## 8. Data
 
-**Test set:** at least 150 real customer complaints, collected and labeled by me. Source: public customer reviews in the Apple App Store, Kazakhstan store (the app and date of each complaint are in the file).
+**Test set:** at least 150 real customer complaints, collected and labeled by me. Source: public customer reviews on Kaspi.kz product pages (the page and date of each complaint are in the file).
 
 I keep a complaint if it:
 
