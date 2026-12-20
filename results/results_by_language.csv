@@ -1,0 +1,10 @@
+setup,language,n,mean_EM
+few_shot,kz,22,0.375
+few_shot,ru,134,0.507
+few_shot,mixed,8,0.25
+lora,kz,22,0.595
+lora,ru,134,0.779
+lora,mixed,8,0.51
+qlora,kz,22,0.606
+qlora,ru,134,0.784
+qlora,mixed,8,0.562

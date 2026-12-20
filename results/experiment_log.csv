@@ -1,1 +1,7 @@
 run_id,date,setup,model,quant,lora_r,lora_alpha,seed,fewshot_draw,lr,epochs,steps,train_examples,train_time_s,peak_mem_gb,val_mean_em,val_valid_json,status,command,commit,notes
+run001,2026-12-20 15:37,lora,Qwen/Qwen2.5-0.5B-Instruct,fp16,32,64,0,,0.0002,2,250,1000,157.3,10.639,0.9375,1.0,ok,kaggle notebook,7733155,trainable_params=17596416
+run002,2026-12-20 15:42,lora,Qwen/Qwen2.5-0.5B-Instruct,fp16,32,64,1,,0.0002,2,250,1000,156.9,10.64,0.9175,1.0,ok,kaggle notebook,7733155,trainable_params=17596416
+run003,2026-12-20 15:46,lora,Qwen/Qwen2.5-0.5B-Instruct,fp16,32,64,2,,0.0002,2,250,1000,156.9,10.64,0.9238,1.0,ok,kaggle notebook,7733155,trainable_params=17596416
+run004,2026-12-20 15:52,qlora,Qwen/Qwen2.5-0.5B-Instruct,nf4,32,64,0,,0.0002,2,250,1000,198.7,12.719,0.9262,1.0,ok,kaggle notebook,7733155,trainable_params=17596416
+run005,2026-12-20 15:58,qlora,Qwen/Qwen2.5-0.5B-Instruct,nf4,32,64,1,,0.0002,2,250,1000,198.4,12.904,0.9088,1.0,ok,kaggle notebook,7733155,trainable_params=17596416
+run006,2026-12-20 16:03,qlora,Qwen/Qwen2.5-0.5B-Instruct,nf4,32,64,2,,0.0002,2,250,1000,199.1,13.064,0.9125,1.0,ok,kaggle notebook,7733155,trainable_params=17596416
