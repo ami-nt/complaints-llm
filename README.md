@@ -68,13 +68,13 @@ Examples (written by me, not from the test set):
 
 | Complaint | product | problem_type | customer_request | language |
 |---|---|---|---|---|
-| Тапсырысым екі апта кешікті, ақшамды қайтарыңыз. | unknown | late | refund | kk |
+| Тапсырысым екі апта кешікті, ақшамды қайтарыңыз. | unknown | late | refund | kz |
 | Заказ пришёл, бірақ экраны сынған. Ауыстырып беріңіздерші. | electronics | damaged | replacement | mixed |
-| Қорап мыжылған, бірақ ішіндегі тауар бүтін. Жеткізу де 3 күнге кешікті. | unknown | late | unspecified | kk |
+| Қорап мыжылған, бірақ ішіндегі тауар бүтін. Жеткізу де 3 күнге кешікті. | unknown | late | unspecified | kz |
 | Посылка третью неделю стоит на складе. Отмените заказ и верните деньги! | unknown | late | cancel | ru |
 | Где мой заказ?? Обещали доставить в пятницу, сегодня уже среда. | unknown | late | delivery | ru |
-| Нан мен сүт әкелді, сүттің мерзімі өтіп кеткен. Енді осы дүкеннен алмаймын. | food_grocery | damaged | unspecified | kk |
-| Тапсырыс келмеди, кашан жеткизесиздер? | unknown | late | delivery | kk |
+| Нан мен сүт әкелді, сүттің мерзімі өтіп кеткен. Енді осы дүкеннен алмаймын. | food_grocery | damaged | unspecified | kz |
+| Тапсырыс келмеди, кашан жеткизесиздер? | unknown | late | delivery | kz |
 | Размер не тот, и ещё на неделю опоздали. Хочу вернуть деньги. | unknown | wrong_item | refund | ru |
 
 
