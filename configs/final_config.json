@@ -1,0 +1,41 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "system_prompt": "You read one customer complaint written in Kazakh, Russian or both. First write one line of JSON with exactly these keys: product, problem_type, customer_request, language. Allowed product: food_grocery, clothing_shoes, kids_toys, electronics, beauty_health, home_kitchen, books_stationery, other, unknown. Allowed problem_type: damaged, wrong_item, late. Allowed customer_request: refund, replacement, delivery, compensation, cancel, apology_explanation, unspecified. Allowed language: kz, ru, mixed. Then, on the next line, write a short polite reply (1-3 sentences) in the language of the complaint. Do not invent order numbers, dates, amounts or promises.",
+  "max_new_tokens": 200,
+  "decoding": "greedy",
+  "few_shot": {
+    "k": 4,
+    "draw_seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  "lora": {
+    "r": 32,
+    "alpha": 64,
+    "dropout": 0.05,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "lr": 0.0002,
+    "epochs": 2,
+    "batch_size": 8
+  },
+  "qlora": "same + NF4 4-bit, double quant",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "rank_selection_val_em": {
+    "8": 0.8775,
+    "32": 0.92
+  }
+}
