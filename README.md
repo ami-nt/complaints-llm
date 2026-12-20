@@ -42,7 +42,7 @@ What the values mean:
 ## 5. Scoring rules
 
 - **Valid JSON:** the output starts with a JSON object with exactly these four keys (a code fence at the start is removed first). Invalid JSON gets 0 on all four fields.
-- **Normalization** (the same for every setup and for my labels): lowercase, trim spaces, spaces and hyphens become "_", synonyms become codes with one fixed table (for example kazakh → kz, broken → damaged). A value still not in the list is wrong.
+- **Normalization** (the same for every setup and for my labels): lowercase, trim spaces, spaces and hyphens become "_", synonyms become codes with one fixed table (for example kazakh → kz, kk → kz, broken → damaged). A value still not in the list is wrong.
 - **Main metric:** the mean of the four field exact matches for each complaint, averaged over the test set.
 
 ## 6. Rules for unclear cases
@@ -104,9 +104,9 @@ I keep a complaint if it:
 
 **Privacy:** before committing, I replace names, phones, addresses, order numbers, emails, usernames and links with `<NAME>`, `<PHONE>`, `<ADDRESS>`, `<ORDER_ID>`, `<EMAIL>`, `<USER>`, `<URL>`.
 
-**Files:** `data/raw/test_raw.csv` (complaints before labeling) and `data/test/test.csv` (with my labels). Both are committed before any training. SHA-256 of test.csv: TODO. Release tag: `test-set-frozen`. I never edit the test set after this.
+**Files:** `data/raw/test_raw.csv` (complaints before labeling) and `data/test/test.csv` (with my labels). Both are committed before any training. SHA-256 of test.csv: 7a9ba31594e4aeb68857e0d5947be6f2dc267ca1d7b232acbaa3c114c35ef8ab. Release tag: `test-set-frozen`. I never edit the test set after this.
 
-**Training and validation data:** LLM-generated complaints, marked `is_synthetic=1` (TODO).
+**Training and validation data:** 1,000 / 200 LLM-generated complaints, marked is_synthetic=1 (see data/synthetic/README.md; rebuild with python src/generate_synthetic.py, seed 13).
 
 **Leakage check:** near-duplicate search between the test set and all training text (TODO).
 
