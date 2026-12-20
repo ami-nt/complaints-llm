@@ -108,7 +108,7 @@ I keep a complaint if it:
 
 **Training and validation data:** 1,000 / 200 LLM-generated complaints, marked is_synthetic=1 (see data/synthetic/README.md; rebuild with python src/generate_synthetic.py, seed 13).
 
-**Leakage check:** near-duplicate search between the test set and all training text (TODO).
+**Leakage check:** he highest similarity between a test complaint and any training or validation text is 0.286 (character 5-gram Jaccard, results/leakage_check.csv); no test complaint is above 0.8.
 
 ## 9. Experiments (plan)
 
@@ -122,10 +122,48 @@ I keep a complaint if it:
 - Hardware: Kaggle, one T4 GPU.
 - All choices are made on validation; the test set is run once at the end.
 
-## 10. Results (TODO)
+## 10. Results
+Test set, 164 complaints, mean ± std over 3 seeds (`results/test_results.csv`):
 
-## 11. How to reproduce (TODO)
+| Setup | Mean EM | Valid JSON | Hallucination (auto) | Train GPU | Answer GPU | s/answer | Train min |
+|---|---|---|---|---|---|---|---|
+| 4-shot | 0.477 ± 0.030 | 1.00 | 0.70 | – | 1.57 GB | 2.45 | – |
+| LoRA r=32 | 0.741 ± 0.002 | 1.00 | 0.17 | 10.64 GB | 1.55 GB | 4.51 | 2.6 |
+| QLoRA r=32 | 0.749 ± 0.019 | 1.00 | 0.13 | 12.90 GB | 0.53 GB | 6.40 | 3.3 |
 
-## 12. Weights and demo (TODO)
+- LoRA − 4-shot = +0.264, 95% CI [0.234, 0.294] (paired bootstrap over the 164 complaints).
+- QLoRA − LoRA = +0.008, 95% CI [−0.009, 0.025] (`results/main_comparison.json`).
+- Results by language: `results/results_by_language.csv`.
 
-## 13. AI use (TODO)
+## 11. How to reproduce
+
+- **Environment:** Kaggle, one T4 GPU. Versions are in `requirements.txt` (torch 2.11.0+cu130, transformers 5.27.1, peft 0.22.0, accelerate 1.16.0, bitsandbytes 0.51.0).
+- **Synthetic data:** `python src/generate_synthetic.py` (seed 13).
+- **Test files:** `python src/make_test_files.py labeling_filled.xlsx` (my labeling sheet, not in the repo because it holds unmasked text).
+- **Part A** (validation and the rank choice): `notebooks/part_a_validation_run.ipynb`.
+- **Final run** (re-training r = 32 with seeds 0–2, then the test set once): the final-run notebook in `notebooks/`, run on Kaggle (GPU T4 x2, Internet on, Save & Run All). Settings: `configs/final_config.json`.
+- **Recompute any reported number:**
+  - `python src/score_predictions.py "results/predictions/test_lora_s*.jsonl"`
+  - `python src/score_predictions.py --compare lora few_shot`
+  - `python src/score_predictions.py results/predictions/test_lora_s0.jsonl --id t005` (traces one complaint)
+- **All runs:** `results/experiment_log.csv` (final run) and `results/experiment_log_part_a.csv` (Part A).
+
+## 12. Weights and demo
+
+- **Weights:** `adapters.zip` in the release `weights-v1`: https://github.com/ami-nt/complaints-llm/releases/tag/weights-v1
+- **Demo** (CPU, Python 3.10 or newer):
+
+```bash
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements-demo.txt
+# unzip adapters.zip in the repository root
+python demo.py "Тапсырысым екі апта кешікті, ақшамды қайтарыңыз"
+```
+
+## 13. AI use
+
+I used Claude (claude.ai chat) to explain concepts; to suggest the label schema,
+labeling rules and rubric, which I reviewed; to draft parts of the README; and to suggest code that I ran
+and checked: the labeling sheet, test-set checker, page-splitting script, synthetic-data generator, Kaggle
+notebooks, scoring script and demo. I collected and labeled the test set myself. I ran all experiments
+myself. No coding agents or tools that edit my repository were used.
